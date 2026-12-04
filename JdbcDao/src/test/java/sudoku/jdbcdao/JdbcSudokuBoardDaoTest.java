@@ -85,6 +85,13 @@ public class JdbcSudokuBoardDaoTest {
     }
 
     @Test
+    public void testNamesWhenDatabaseIsEmpty() throws Exception {
+        try (Dao<SudokuBoard> dao = new JdbcSudokuBoardDao(TEST_DB_URL)) {
+            assertTrue(dao.names().isEmpty());
+        }
+    }
+
+    @Test
     public void testReadNonExistentBoard() {
         try (Dao<SudokuBoard> dao = new JdbcSudokuBoardDao(TEST_DB_URL)) {
             assertNull(dao.read("nonExistentBoard"));
